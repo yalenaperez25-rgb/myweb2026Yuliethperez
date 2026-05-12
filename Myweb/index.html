@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1 Motion | Speed & Emotion</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Sección Hero -->
+    <header class="hero">
+        <div class="hero-content">
+            <p class="subtitle">Experience the Pulse of Speed</p>
+            <h1 class="main-title">F1 Motion</h1>
+            
+            <!-- Nueva Sección de Historia Breve -->
+            <div class="history-brief">
+                <p>Desde 1950, la Fórmula 1 ha sido la cúspide del automovilismo. Lo que comenzó como una serie de carreras en circuitos europeos se ha transformado en un fenómeno global de ingeniería radical y valor humano incalculable.</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sección Galería -->
+    <main class="container">
+        <h2 class="section-heading">The Paddock Gallery</h2>
+        
+        <div class="gallery-grid" id="f1-gallery">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1533130061792-64b345e4a833?q=80&w=800" alt="Historia">
+                <div class="info-card">
+                    <h3>Historia</h3>
+                    <p>75 años de evolución constante en las pistas.</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1504454663382-84c600f7b81f?q=80&w=800" alt="Velocidad">
+                <div class="info-card">
+                    <h3>Velocidad</h3>
+                    <p>Fuerzas G que desafían los límites físicos.</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1614202241590-9551e84620c1?q=80&w=800" alt="Tecnología">
+                <div class="info-card">
+                    <h3>Tecnología</h3>
+                    <p>Sistemas híbridos y aerodinámica activa.</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1594735292964-9c447a111cba?q=80&w=800" alt="Pit Stop">
+                <div class="info-card">
+                    <h3>Pit Stop</h3>
+                    <p>Sincronía perfecta en menos de 2 segundos.</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1635323901925-50284f18d6e3?q=80&w=800" alt="Leyendas">
+                <div class="info-card">
+                    <h3>Leyendas</h3>
+                    <p>Circuitos que separan hombres de mitos.</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1547447134-cd3f5c716030?q=80&w=800" alt="Cadillac">
+                <div class="info-card">
+                    <h3>Cadillac</h3>
+                    <p>El nuevo gigante americano en la parrilla.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        &copy; 2026 F1 MOTION // ENGINEERED FOR SPEED
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const items = document.querySelectorAll('.gallery-item');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add('item-visible');
+                        }, (index % 3) * 100);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            items.forEach(item => observer.observe(item));
+        });
+    </script>
+</body>
+</html>
